@@ -5,9 +5,12 @@
   <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
   <title>The D.R.O.P Kitchen — Diverse Recipes Outstanding Palate</title>
   <meta name="description" content="The D.R.O.P Kitchen — Diverse Recipes Outstanding Palate. Chef-prepared weekly meal drops, small-batch artisanal seasonings, and private dining experiences across the Twin Cities."/>
+  <link rel="canonical" href="https://growthbalancedlife-cmd.github.io/drop-kitchen-landing/"/>
   <meta property="og:title" content="The D.R.O.P Kitchen"/>
   <meta property="og:description" content="Chef-crafted flavor, meant for your table. Weekly meal drops, artisanal seasonings, and private dining across the Twin Cities."/>
-  <meta property="og:image" content="https://user-gen-media-assets.s3.amazonaws.com/gpt4o_images/1e030ea4-510b-428e-b328-7f72d7d7b267.png"/>
+  <meta property="og:image" content="https://growthbalancedlife-cmd.github.io/drop-kitchen-landing/assets/og-image.png"/>
+  <meta property="og:url" content="https://growthbalancedlife-cmd.github.io/drop-kitchen-landing/"/>
+  <meta name="twitter:card" content="summary_large_image"/>
   <link rel="preconnect" href="https://api.fontshare.com"/>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
@@ -18,10 +21,11 @@
       --bg:#f7f2eb;--surface:#fcfaf6;--surface-2:#f1e8dc;--divider:#dbc8b2;
       --border:rgba(53,32,17,.12);--text:#24160d;--muted:#6b5847;--inverse:#fff8f0;
       --primary:#914116;--primary-h:#75310d;--primary-hl:#eedbcc;
+      --accent:#E06D3B;
       --s-sm:0 2px 6px rgba(36,22,13,.05);--s-md:0 12px 32px rgba(36,22,13,.08);--s-lg:0 24px 64px rgba(36,22,13,.12);
       --r-md:.75rem;--r-lg:1.25rem;--r-xl:1.75rem;--r-full:9999px;
       --ease:180ms cubic-bezier(.16,1,.3,1);
-      --sp3:.75rem;--sp4:1rem;--sp5:1.25rem;--sp6:1.5rem;--sp8:2rem;--sp10:2.5rem;--sp12:3rem;--sp16:4rem;--sp24:6rem;
+      --sp2:.5rem;--sp3:.75rem;--sp4:1rem;--sp5:1.25rem;--sp6:1.5rem;--sp8:2rem;--sp10:2.5rem;--sp12:3rem;--sp16:4rem;--sp24:6rem;
       --xs:clamp(.75rem,.7rem + .25vw,.875rem);--sm:clamp(.875rem,.8rem + .35vw,1rem);
       --base:clamp(1rem,.95rem + .25vw,1.125rem);--lg:clamp(1.125rem,1rem + .75vw,1.5rem);
       --2xl:clamp(2.2rem,1.2rem + 3vw,4.75rem);--hero:clamp(3.3rem,1.2rem + 5.6vw,6.8rem);
@@ -32,9 +36,10 @@
       --bg:#17110d;--surface:#211914;--surface-2:#2a2018;--divider:#514033;
       --border:rgba(255,240,224,.1);--text:#f3e7d9;--muted:#c8b59f;--inverse:#1d130d;
       --primary:#d08649;--primary-h:#e09a5f;--primary-hl:#4a3526;
+      --accent:#f08c5a;
       --s-sm:0 2px 6px rgba(0,0,0,.18);--s-md:0 12px 32px rgba(0,0,0,.28);--s-lg:0 24px 64px rgba(0,0,0,.36);
     }
-    @media(prefers-color-scheme:dark){:root:not([data-theme]){--bg:#17110d;--surface:#211914;--surface-2:#2a2018;--divider:#514033;--border:rgba(255,240,224,.1);--text:#f3e7d9;--muted:#c8b59f;--inverse:#1d130d;--primary:#d08649;--primary-h:#e09a5f;--primary-hl:#4a3526;--s-sm:0 2px 6px rgba(0,0,0,.18);--s-md:0 12px 32px rgba(0,0,0,.28);--s-lg:0 24px 64px rgba(0,0,0,.36);}}
+    @media(prefers-color-scheme:dark){:root:not([data-theme]){--bg:#17110d;--surface:#211914;--surface-2:#2a2018;--divider:#514033;--border:rgba(255,240,224,.1);--text:#f3e7d9;--muted:#c8b59f;--inverse:#1d130d;--primary:#d08649;--primary-h:#e09a5f;--primary-hl:#4a3526;--accent:#f08c5a;--s-sm:0 2px 6px rgba(0,0,0,.18);--s-md:0 12px 32px rgba(0,0,0,.28);--s-lg:0 24px 64px rgba(0,0,0,.36);}}
     *,*:before,*:after{box-sizing:border-box;margin:0;padding:0}
     html{-webkit-font-smoothing:antialiased;scroll-behavior:smooth;scroll-padding-top:4rem}
     body{min-height:100dvh;font-family:var(--body);font-size:var(--base);line-height:1.65;color:var(--text);background:var(--bg)}
@@ -53,6 +58,7 @@
     .small{font-size:var(--sm);color:var(--muted)}
     .section-title{font-family:var(--display);font-size:var(--2xl);margin:.5rem 0 1rem}
     .tag{display:inline-flex;align-self:flex-start;padding:.4rem .75rem;border-radius:var(--r-full);background:var(--primary-hl);color:var(--primary);font-size:var(--xs);font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+    /* NAV */
     .nav{position:sticky;top:0;z-index:120;background:color-mix(in srgb,var(--bg) 84%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
     .nav-inner{display:flex;justify-content:space-between;align-items:center;gap:var(--sp6);padding:var(--sp4) 0}
     .brand{display:flex;align-items:center;gap:var(--sp3);font-weight:700}
@@ -61,12 +67,15 @@
     .nav-links{display:flex;gap:var(--sp6);font-size:var(--sm);color:var(--muted)}
     .nav-links a:hover{color:var(--text)}
     .nav-actions{display:flex;align-items:center;gap:var(--sp3)}
+    /* BUTTONS */
     .btn{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;min-height:44px;padding:.9rem 1.25rem;border-radius:var(--r-full);border:1px solid transparent;font-size:var(--sm);font-weight:700;cursor:pointer;transition:all var(--ease)}
     .btn-p{background:var(--primary);color:var(--inverse);box-shadow:var(--s-md)}
     .btn-p:hover{background:var(--primary-h);transform:translateY(-1px)}
     .btn-p:active{transform:translateY(0)}
     .btn-s{background:transparent;border-color:var(--border)}
     .btn-s:hover{background:var(--surface)}
+    .btn-accent{background:var(--accent);color:#fff;box-shadow:var(--s-md)}
+    .btn-accent:hover{opacity:.9;transform:translateY(-1px)}
     .tt{width:44px;height:44px;border-radius:50%;border:1px solid var(--border);background:var(--surface);display:grid;place-items:center;cursor:pointer}
     /* HERO */
     .hero{padding-top:clamp(var(--sp12),9vw,var(--sp24));padding-bottom:var(--sp16)}
@@ -106,6 +115,15 @@
     .cutoff-badge{display:inline-block;background:var(--primary-hl);color:var(--primary);font-size:var(--xs);font-weight:700;padding:.35rem .75rem;border-radius:var(--r-full);text-transform:uppercase;letter-spacing:.1em;margin-bottom:var(--sp4)}
     .payment-note{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);padding:var(--sp5);margin-top:var(--sp8);max-width:640px}
     .payment-note strong{display:block;margin-bottom:.35rem;color:var(--text)}
+    /* INTAKE FLOW */
+    .intake-flow{background:var(--surface-2);border:1px solid var(--border);border-radius:var(--r-xl);padding:var(--sp8);margin-top:var(--sp10)}
+    .intake-flow h3{font-family:var(--display);font-size:var(--lg);margin-bottom:var(--sp6)}
+    .flow-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:var(--sp4)}
+    .flow-step{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);padding:var(--sp5);position:relative}
+    .flow-step-num{font-size:var(--xs);font-weight:700;color:var(--primary);text-transform:uppercase;letter-spacing:.12em;margin-bottom:var(--sp2)}
+    .flow-step strong{display:block;color:var(--text);margin-bottom:.25rem;font-size:var(--sm)}
+    .flow-step p{font-size:var(--xs);max-width:none}
+    .pay-btns{display:flex;gap:var(--sp3);flex-wrap:wrap;margin-top:var(--sp3)}
     /* LINEUP */
     .lineup-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--sp4);margin-top:var(--sp8)}
     .pcard{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-xl);padding:var(--sp6);box-shadow:var(--s-sm);display:flex;flex-direction:column;gap:var(--sp3)}
@@ -146,6 +164,7 @@
     @media(max-width:720px){
       .lineup-grid{grid-template-columns:1fr}
       .cta,.use-box,.meal-feature-card{padding:var(--sp6)}
+      .flow-steps{grid-template-columns:1fr}
     }
     @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
   </style>
@@ -179,42 +198,45 @@
           <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
         </svg>
       </button>
-      <a class="btn btn-p" href="#weekly-meals">Order this week's drop</a>
+      <a class="btn btn-accent" href="#weekly-meals">Order this week's drop</a>
     </div>
   </div>
 </header>
 
 <main id="main">
 
-  <!-- HERO -->
+  <!-- ============================================ -->
+  <!-- HERO                                         -->
+  <!-- ============================================ -->
   <section class="hero wide" id="top">
     <div class="hero-g">
       <div class="hero-copy">
-        <div class="eyebrow">Diverse Recipes &middot; Outstanding Palate</div>
+        <div class="eyebrow">DIVERSE RECIPES &middot; OUTSTANDING PALATE</div>
         <h1>Chef-Crafted Flavor, Meant for Your Table.</h1>
         <p class="lead">Weekly chef-prepared meal drops, small-batch artisanal seasonings, and private dining experiences across the Twin Cities.</p>
         <div class="hero-actions">
-          <a class="btn btn-p" href="#weekly-meals">Order this week's drop</a>
+          <a class="btn btn-accent" href="#weekly-meals">Order this week's drop</a>
           <a class="btn btn-s" href="#lineup">Shop the blends</a>
           <a class="btn btn-s" href="#private-chef">Book a private dinner</a>
         </div>
+        <!-- THREE-TIER BUSINESS MODEL -->
         <div class="tiers">
           <div class="tier">
             <span class="tier-num">Tier 1 &mdash; Weekly</span>
             <h3>Ready-Made Meals</h3>
-            <p class="small">Chef-prepared lunch &amp; dinner drops. Pre-order by Tuesday, pickup Sunday &amp; Wednesday.</p>
+            <p class="small">Chef-prepared lunch &amp; dinner drops. Pre-order by Thursday at 8&nbsp;PM. Pickup Sunday &amp; Wednesday via Cash App / Chime.</p>
             <span class="tier-role">Recurring cash flow &rarr;</span>
           </div>
           <div class="tier">
             <span class="tier-num">Tier 2 &mdash; Anytime</span>
             <h3>Artisanal Blends</h3>
-            <p class="small">Nine small-batch seasonings and sauces. Ship nationwide. Build your pantry ritual.</p>
+            <p class="small">Nine small-batch seasonings and sauces. Ships nationwide. Build your pantry ritual.</p>
             <span class="tier-role">Scalable margin &rarr;</span>
           </div>
           <div class="tier">
             <span class="tier-num">Tier 3 &mdash; By Request</span>
             <h3>Private Dining</h3>
-            <p class="small">Intimate dinners, supper clubs, and bespoke catering across the Twin Cities.</p>
+            <p class="small">Intimate dinners, supper clubs, and bespoke catering across the Twin Cities. Direct consultation &amp; deposit invoicing.</p>
             <span class="tier-role">High-ticket authority &rarr;</span>
           </div>
         </div>
@@ -225,7 +247,9 @@
     </div>
   </section>
 
-  <!-- PITCH -->
+  <!-- ============================================ -->
+  <!-- STORY / PITCH                                -->
+  <!-- ============================================ -->
   <section class="section" id="pitch">
     <div class="container split">
       <div>
@@ -244,13 +268,15 @@
     </div>
   </section>
 
-  <!-- WEEKLY READY-MADE MEAL DROPS -->
+  <!-- ============================================ -->
+  <!-- WEEKLY READY-MADE MEAL DROPS                 -->
+  <!-- ============================================ -->
   <section class="meals-feature" id="weekly-meals">
     <div class="container">
       <div class="meals-header">
         <div class="eyebrow">Weekly Chef Drops &bull; Twin Cities, MN</div>
         <h2 class="section-title">Ready-Made Lunch &amp; Dinner Pre-Orders</h2>
-        <p>Chef-prepared comfort food calibrated for clean nutrition and bold flavor. Limited batches produced weekly. Pre-order by Tuesday at 8&nbsp;PM &mdash; pickup Sunday &amp; Wednesday.</p>
+        <p>Chef-prepared comfort food calibrated for clean nutrition and bold flavor. Limited batches produced weekly. Pre-order by Thursday at 8&nbsp;PM &mdash; pickup Sunday &amp; Wednesday.</p>
       </div>
 
       <div class="meals-grid">
@@ -267,43 +293,80 @@
             <li>Secure payment via Cash App or Chime</li>
           </ul>
           <div style="display:flex;gap:var(--sp3);flex-wrap:wrap">
-            <a class="btn btn-p" href="https://tally.so/r/YOUR_FORM_ID" target="_blank" rel="noopener noreferrer">View Menu &amp; Pre-Order &rarr;</a>
-            <a class="btn btn-s" href="https://instagram.com/the_dropkitchen" target="_blank" rel="noopener noreferrer">DM on Instagram</a>
+            <a class="btn btn-accent" href="https://tally.so/r/YOUR_FORM_ID" target="_blank" rel="noopener noreferrer">View Menu &amp; Pre-Order &rarr;</a>
+            <a class="btn btn-s" href="https://instagram.com/the_dropkitchen" target="_blank" rel="noopener noreferrer">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+              DM @the_dropkitchen
+            </a>
           </div>
         </div>
 
-        <!-- How It Works -->
+        <!-- How It Works (3-Step Intake) -->
         <div class="meal-steps">
           <h4>How the 3-Step Order Flow Works</h4>
           <div class="meal-step-list">
             <div class="meal-step">
-              <strong>1. Browse &amp; Select</strong>
-              <p>Open the weekly pre-order form (link above). Choose your dishes, portion sizes, and pickup vs. delivery preference.</p>
+              <strong>1. Browse &amp; Select on the Form</strong>
+              <p>Open the weekly pre-order form. Enter your name, phone, pickup vs. delivery, dish selections, and quantities. The form auto-calculates your order total.</p>
             </div>
             <div class="meal-step">
               <strong>2. Pay via Cash App or Chime</strong>
-              <p>The form shows your order total and opens a direct payment link. Send via Cash App <strong>$YourCashtag</strong> or Chime. Include your first name + order number in the payment memo.</p>
+              <p>After submitting you see your exact total with a direct 1-click payment link. Send to <strong>$DROPKitchen</strong> via Cash App. Include your first name + order number in the memo field.</p>
             </div>
             <div class="meal-step">
               <strong>3. Confirm &amp; Pickup</strong>
-              <p>You receive a confirmation once payment clears. Meals are ready for pickup or delivery on Sunday &amp; Wednesday of that week.</p>
+              <p>You receive an SMS / email confirmation once payment clears. Meals are ready Sunday &amp; Wednesday of that week.</p>
             </div>
             <div class="meal-step">
               <strong>Special Orders</strong>
-              <p>Have a dietary need, craving, or specific occasion? DM <a href="https://instagram.com/the_dropkitchen" target="_blank" rel="noopener noreferrer" style="color:var(--primary);font-weight:600">@the_dropkitchen</a> or use the form's special order field. Pricing quoted after consultation.</p>
+              <p>Dietary needs or custom occasion? DM <a href="https://instagram.com/the_dropkitchen" target="_blank" rel="noopener noreferrer" style="color:var(--primary);font-weight:600">@the_dropkitchen</a> or use the special order field on the form.</p>
             </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CASH APP / CHIME INTAKE PROTOCOL (visible) -->
+      <div class="intake-flow">
+        <h3>Cash App &amp; Chime Frictionless Intake Protocol</h3>
+        <p style="max-width:none;margin-bottom:var(--sp6)">Orders flow through a structured 3-step intake so every transaction is logged, capped, and confirmed automatically &mdash; no manual DMs to process payments.</p>
+        <div class="flow-steps">
+          <div class="flow-step">
+            <div class="flow-step-num">Step 1</div>
+            <strong>Instagram / Bio Link</strong>
+            <p>Link sticker in Stories and bio link point directly to the weekly pre-order form.</p>
+          </div>
+          <div class="flow-step">
+            <div class="flow-step-num">Step 2</div>
+            <strong>Tally.so Pre-Order Form</strong>
+            <p>Captures name, phone, pickup/delivery, dish + quantity. Auto-calculates order total. Hard caps inventory (e.g., max 30 portions).</p>
+          </div>
+          <div class="flow-step">
+            <div class="flow-step-num">Step 3</div>
+            <strong>Form Success Screen</strong>
+            <p>Displays your total and opens a pre-filled Cash App link (<code>cash.app/$DROPKitchen/XX.XX</code>). Prompts the mandatory payment memo: <em>[FirstName + Order#]</em>.</p>
+            <div class="pay-btns">
+              <a class="btn btn-accent" style="font-size:var(--xs);min-height:36px;padding:.5rem 1rem" href="https://cash.app/$DROPKitchen" target="_blank" rel="noopener noreferrer">Pay via Cash App</a>
+              <a class="btn btn-s" style="font-size:var(--xs);min-height:36px;padding:.5rem 1rem" href="https://instagram.com/the_dropkitchen" target="_blank" rel="noopener noreferrer">Pay via Chime &rarr; DM</a>
+            </div>
+          </div>
+          <div class="flow-step">
+            <div class="flow-step-num">Step 4</div>
+            <strong>Automated Confirmation</strong>
+            <p>SMS / email sent automatically: "Payment received! Your D.R.O.P. Kitchen order #[XX] is confirmed for [Day/Time]."</p>
           </div>
         </div>
       </div>
 
       <div class="payment-note">
         <strong>Payment Details</strong>
-        <span class="small">Orders confirmed by Tuesday midnight. Payment via Cash App <strong>$[YourCashtag]</strong> or Chime. 50% deposit secures your slot &mdash; balance due at pickup. Payment memo format: <em>DROP Wk[#] &ndash; [FirstName] &ndash; [Dish]</em></span>
+        <span class="small">Cash App: <strong>$DROPKitchen</strong> &nbsp;&middot;&nbsp; Chime: DM for handle &nbsp;&middot;&nbsp; 50% deposit secures your slot, balance due at pickup. Memo format: <em>DROP Wk[#] &ndash; [FirstName] &ndash; [Dish]</em></span>
       </div>
     </div>
   </section>
 
-  <!-- PRODUCT FEATURE -->
+  <!-- ============================================ -->
+  <!-- PRODUCT FEATURE (Seasoning Line)             -->
+  <!-- ============================================ -->
   <section class="product-feature" id="products">
     <div class="container product-feature-inner">
       <div>
@@ -324,12 +387,14 @@
     </div>
   </section>
 
-  <!-- LINEUP + PURCHASE BUTTONS -->
+  <!-- ============================================ -->
+  <!-- SEASONING LINEUP + PURCHASE BUTTONS          -->
+  <!-- ============================================ -->
   <section class="section" id="lineup">
     <div class="container">
       <div class="eyebrow">The lineup</div>
       <h2 class="section-title">Nine seasonings and sauces. Each one earns its spot.</h2>
-      <p>Order directly via the links below. Replace each <code>href</code> with your live Gumroad, Shopify, or Square product URL when ready.</p>
+      <p>Order directly via the links below. Update each product URL with your live Gumroad, Shopify, or Square link.</p>
       <div class="lineup-grid">
 
         <article class="pcard">
@@ -338,8 +403,8 @@
           <p>Sweet smoke and a sticky, friendly finish. Slather on ribs, glaze roasted carrots, or toss with pulled pork for that neighborhood cookout energy.</p>
           <p class="why"><strong>Why it works:</strong> crowd-pleasing sweetness that still lets the grill speak.</p>
           <div class="product-actions">
-            <a class="btn btn-p" href="https://gumroad.com" target="_blank" rel="noopener noreferrer">Buy / Preorder</a>
-            <a class="btn btn-s" href="#start">Learn more</a>
+            <a class="btn btn-p" href="https://gumroad.com/l/block-party-bbq" target="_blank" rel="noopener noreferrer">Buy / Preorder</a>
+            <a class="btn btn-s" href="https://instagram.com/the_dropkitchen" target="_blank" rel="noopener noreferrer">Learn more</a>
           </div>
         </article>
 
@@ -349,8 +414,8 @@
           <p>Silky, umami-rich, and endlessly useful. Drizzle over grain bowls, finish a steak, or fold into mayo for a sandwich that tastes like you stayed up learning a secret.</p>
           <p class="why"><strong>Why it works:</strong> it's the chef's little trick you can use every night.</p>
           <div class="product-actions">
-            <a class="btn btn-p" href="https://gumroad.com" target="_blank" rel="noopener noreferrer">Buy / Preorder</a>
-            <a class="btn btn-s" href="#start">Learn more</a>
+            <a class="btn btn-p" href="https://gumroad.com/l/house-drip" target="_blank" rel="noopener noreferrer">Buy / Preorder</a>
+            <a class="btn btn-s" href="https://instagram.com/the_dropkitchen" target="_blank" rel="noopener noreferrer">Learn more</a>
           </div>
         </article>
 
@@ -360,8 +425,8 @@
           <p>Focused, honest heat that builds flavor instead of hiding it. Add to tacos, stir into soups, or spike your late-night noodles.</p>
           <p class="why"><strong>Why it works:</strong> it wakes the dish without stealing the show.</p>
           <div class="product-actions">
-            <a class="btn btn-p" href="https://gumroad.com" target="_blank" rel="noopener noreferrer">Buy / Preorder</a>
-            <a class="btn btn-s" href="#start">Learn more</a>
+            <a class="btn btn-p" href="https://gumroad.com/l/heat-check" target="_blank" rel="noopener noreferrer">Buy / Preorder</a>
+            <a class="btn btn-s" href="https://instagram.com/the_dropkitchen" target="_blank" rel="noopener noreferrer">Learn more</a>
           </div>
         </article>
 
@@ -371,8 +436,8 @@
           <p>Balanced, reliable, and quietly brilliant. Season roasted potatoes, coat chicken before searing, or rim a Bloody Mary.</p>
           <p class="why"><strong>Why it works:</strong> the seasoning you reach for when dinner needs to feel effortless and deliberate.</p>
           <div class="product-actions">
-            <a class="btn btn-p" href="https://gumroad.com" target="_blank" rel="noopener noreferrer">Buy / Preorder</a>
-            <a class="btn btn-s" href="#start">Learn more</a>
+            <a class="btn btn-p" href="https://gumroad.com/l/house-standard" target="_blank" rel="noopener noreferrer">Buy / Preorder</a>
+            <a class="btn btn-s" href="https://instagram.com/the_dropkitchen" target="_blank" rel="noopener noreferrer">Learn more</a>
           </div>
         </article>
 
@@ -382,8 +447,8 @@
           <p>Bright citrus, warm smoke, and a tropical nudge. Use on shrimp, jerk chicken, or grilled pineapple to make weeknights feel like a short escape.</p>
           <p class="why"><strong>Why it works:</strong> it brings sunshine to the plate without fuss.</p>
           <div class="product-actions">
-            <a class="btn btn-p" href="https://gumroad.com" target="_blank" rel="noopener noreferrer">Buy / Preorder</a>
-            <a class="btn btn-s" href="#start">Learn more</a>
+            <a class="btn btn-p" href="https://gumroad.com/l/island-gold" target="_blank" rel="noopener noreferrer">Buy / Preorder</a>
+            <a class="btn btn-s" href="https://instagram.com/the_dropkitchen" target="_blank" rel="noopener noreferrer">Learn more</a>
           </div>
         </article>
 
@@ -393,8 +458,8 @@
           <p>All the aroma and depth with no added sodium. Sprinkle on steamed greens, mix into grain bowls, or use where health and flavor need to meet.</p>
           <p class="why"><strong>Why it works:</strong> mindful eating that still tastes like joy.</p>
           <div class="product-actions">
-            <a class="btn btn-p" href="https://gumroad.com" target="_blank" rel="noopener noreferrer">Buy / Preorder</a>
-            <a class="btn btn-s" href="#start">Learn more</a>
+            <a class="btn btn-p" href="https://gumroad.com/l/heart-smart-blend" target="_blank" rel="noopener noreferrer">Buy / Preorder</a>
+            <a class="btn btn-s" href="https://instagram.com/the_dropkitchen" target="_blank" rel="noopener noreferrer">Learn more</a>
           </div>
         </article>
 
@@ -404,8 +469,8 @@
           <p>Herbs, citrus, and sun-warmed calm. Toss with olive oil for bread dipping, season fish before roasting, or brighten a salad with a single shake.</p>
           <p class="why"><strong>Why it works:</strong> it's the Mediterranean in a pinch.</p>
           <div class="product-actions">
-            <a class="btn btn-p" href="https://gumroad.com" target="_blank" rel="noopener noreferrer">Buy / Preorder</a>
-            <a class="btn btn-s" href="#start">Learn more</a>
+            <a class="btn btn-p" href="https://gumroad.com/l/aegean-aura" target="_blank" rel="noopener noreferrer">Buy / Preorder</a>
+            <a class="btn btn-s" href="https://instagram.com/the_dropkitchen" target="_blank" rel="noopener noreferrer">Learn more</a>
           </div>
         </article>
 
@@ -415,8 +480,8 @@
           <p>Deep, savory layers that make simple things sing. Stir into broths, rub on pork belly, or fold into mushroom dishes for instant richness.</p>
           <p class="why"><strong>Why it works:</strong> the secret note that turns good into unforgettable.</p>
           <div class="product-actions">
-            <a class="btn btn-p" href="https://gumroad.com" target="_blank" rel="noopener noreferrer">Buy / Preorder</a>
-            <a class="btn btn-s" href="#start">Learn more</a>
+            <a class="btn btn-p" href="https://gumroad.com/l/umami-reserve" target="_blank" rel="noopener noreferrer">Buy / Preorder</a>
+            <a class="btn btn-s" href="https://instagram.com/the_dropkitchen" target="_blank" rel="noopener noreferrer">Learn more</a>
           </div>
         </article>
 
@@ -426,8 +491,8 @@
           <p>Warm toasted cinnamon and crisp cane crystals for morning rituals and sweet finishes. Dust on toast, rim a latte, or sprinkle over roasted fruit.</p>
           <p class="why"><strong>Why it works:</strong> it turns small moments into rituals.</p>
           <div class="product-actions">
-            <a class="btn btn-p" href="https://gumroad.com" target="_blank" rel="noopener noreferrer">Buy / Preorder</a>
-            <a class="btn btn-s" href="#start">Learn more</a>
+            <a class="btn btn-p" href="https://gumroad.com/l/cin-and-sug" target="_blank" rel="noopener noreferrer">Buy / Preorder</a>
+            <a class="btn btn-s" href="https://instagram.com/the_dropkitchen" target="_blank" rel="noopener noreferrer">Learn more</a>
           </div>
         </article>
 
@@ -435,7 +500,9 @@
     </div>
   </section>
 
-  <!-- PRIVATE DINING -->
+  <!-- ============================================ -->
+  <!-- PRIVATE DINING & BESPOKE CATERING            -->
+  <!-- ============================================ -->
   <section class="private-dining" id="private-chef">
     <div class="container dining-inner">
       <div>
@@ -473,7 +540,9 @@
     </div>
   </section>
 
-  <!-- HOW TO USE + CTA -->
+  <!-- ============================================ -->
+  <!-- HOW TO USE + CTA / EMAIL                     -->
+  <!-- ============================================ -->
   <section class="section" id="use">
     <div class="container use-grid">
       <div class="use-box">
@@ -498,7 +567,12 @@
           <input id="drop-email" type="email" required placeholder="Your email address"/>
           <button class="btn btn-p" type="submit">Join the drop list</button>
         </form>
-        <p class="small" style="margin-top:var(--sp3)">Or follow for live drop alerts: <a class="social-link" href="https://instagram.com/the_dropkitchen" target="_blank" rel="noopener noreferrer">@the_dropkitchen</a></p>
+        <p class="small" style="margin-top:var(--sp3)">Or follow for live drop alerts:
+          <a class="social-link" href="https://instagram.com/the_dropkitchen" target="_blank" rel="noopener noreferrer">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            @the_dropkitchen
+          </a>
+        </p>
       </div>
     </div>
   </section>
@@ -547,16 +621,36 @@
       btn.setAttribute('aria-label', 'Switch to ' + (t === 'dark' ? 'light' : 'dark') + ' mode');
     };
     render();
-    btn.addEventListener('click', () => { t = t === 'dark' ? 'light' : 'dark'; root.setAttribute('data-theme', t); render(); });
+    btn.addEventListener('click', () => {
+      t = t === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', t);
+      render();
+    });
   })();
 
-  /* Email form — replace the action URL with your ConvertKit or Mailchimp embed URL */
+  /*
+   * Email form — replace the fetch URL with your ConvertKit / Mailchimp endpoint.
+   * ConvertKit example:
+   *   fetch('https://app.convertkit.com/forms/YOUR_FORM_ID/subscriptions', {
+   *     method: 'POST',
+   *     body: new FormData(e.target)
+   *   })
+   * Mailchimp example uses their embedded form POST URL.
+   *
+   * Until connected, form redirects to Instagram for live drop alerts.
+   */
   function handleEmailSubmit(e) {
     e.preventDefault();
     const email = document.getElementById('drop-email').value;
-    /* TODO: Replace this fetch with your real email service endpoint */
-    /* Example ConvertKit: fetch('https://app.convertkit.com/forms/YOUR_FORM_ID/subscriptions', { method:'POST', body: new FormData(e.target) }) */
-    window.location.href = 'https://instagram.com/the_dropkitchen';
+    const btn   = e.target.querySelector('button[type="submit"]');
+    btn.textContent = 'Joining…';
+    btn.disabled = true;
+    /* ---- REPLACE THIS BLOCK WITH YOUR EMAIL SERVICE FETCH ---- */
+    setTimeout(() => {
+      window.open('https://instagram.com/the_dropkitchen', '_blank', 'noopener,noreferrer');
+      btn.textContent = 'Check your DMs! ✓';
+    }, 600);
+    /* ---------------------------------------------------------- */
   }
 </script>
 </body>

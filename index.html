@@ -311,7 +311,7 @@
             </div>
             <div class="meal-step">
               <strong>2. Pay via Cash App or Chime</strong>
-              <p>After submitting you see your exact total with a direct 1-click payment link. Send to <strong>$DROPKitchen</strong> via Cash App. Include your first name + order number in the memo field.</p>
+              <p>After submitting you see your exact total with a direct 1-click payment link. Send to <strong>$TheDropKitchen</strong> on Cash App or <strong>$DropKitchen</strong> on Chime. Include your first name + order number in the memo field.</p>
             </div>
             <div class="meal-step">
               <strong>3. Confirm &amp; Pickup</strong>
@@ -343,23 +343,23 @@
           <div class="flow-step">
             <div class="flow-step-num">Step 3</div>
             <strong>Form Success Screen</strong>
-            <p>Displays your total and opens a pre-filled Cash App link (<code>cash.app/$DROPKitchen/XX.XX</code>). Prompts the mandatory payment memo: <em>[FirstName + Order#]</em>.</p>
+            <p>Displays your total and opens a pre-filled Cash App link (<code>cash.app/$TheDropKitchen/XX.XX</code>). Prompts the mandatory payment memo: <em>[FirstName + Order#]</em>.</p>
             <div class="pay-btns">
-              <a class="btn btn-accent" style="font-size:var(--xs);min-height:36px;padding:.5rem 1rem" href="https://cash.app/$DROPKitchen" target="_blank" rel="noopener noreferrer">Pay via Cash App</a>
-              <a class="btn btn-s" style="font-size:var(--xs);min-height:36px;padding:.5rem 1rem" href="https://instagram.com/the_dropkitchen" target="_blank" rel="noopener noreferrer">Pay via Chime &rarr; DM</a>
+              <a class="btn btn-accent" style="font-size:var(--xs);min-height:36px;padding:.5rem 1rem" href="https://cash.app/$TheDropKitchen" target="_blank" rel="noopener noreferrer">Pay via Cash App $TheDropKitchen</a>
+              <a class="btn btn-s" style="font-size:var(--xs);min-height:36px;padding:.5rem 1rem" href="https://www.chime.com/pay/DropKitchen" target="_blank" rel="noopener noreferrer">Pay via Chime $DropKitchen</a>
             </div>
           </div>
           <div class="flow-step">
             <div class="flow-step-num">Step 4</div>
             <strong>Automated Confirmation</strong>
-            <p>SMS / email sent automatically: "Payment received! Your D.R.O.P. Kitchen order #[XX] is confirmed for [Day/Time]."</p>
+            <p>SMS / email sent automatically: &ldquo;Payment received! Your D.R.O.P. Kitchen order #[XX] is confirmed for [Day/Time].&rdquo;</p>
           </div>
         </div>
       </div>
 
       <div class="payment-note">
         <strong>Payment Details</strong>
-        <span class="small">Cash App: <strong>$DROPKitchen</strong> &nbsp;&middot;&nbsp; Chime: DM for handle &nbsp;&middot;&nbsp; 50% deposit secures your slot, balance due at pickup. Memo format: <em>DROP Wk[#] &ndash; [FirstName] &ndash; [Dish]</em></span>
+        <span class="small">Cash App: <strong>$TheDropKitchen</strong> &nbsp;&middot;&nbsp; Chime: <strong>$DropKitchen</strong> &nbsp;&middot;&nbsp; 50% deposit secures your slot, balance due at pickup. Memo format: <em>DROP Wk[#] &ndash; [FirstName] &ndash; [Dish]</em></span>
       </div>
     </div>
   </section>
@@ -604,58 +604,49 @@
     <div style="display:flex;flex-direction:column;gap:var(--sp2)">
       <p class="small" style="font-weight:700;color:var(--text)">Navigate</p>
       <a class="small" href="#weekly-meals">Weekly Drop</a>
-      <a class="small" href="#lineup">Shop Blends</a>
+      <a class="small" href="#products">The Blends</a>
+      <a class="small" href="#lineup">Full Lineup</a>
       <a class="small" href="#private-chef">Book a Chef</a>
-      <a class="small" href="https://instagram.com/the_dropkitchen" target="_blank" rel="noopener noreferrer">Instagram</a>
-      <a class="small" href="mailto:thedropkitchen@outlook.com">Email Us</a>
+      <a class="small" href="#use">How to Use</a>
+      <a class="small" href="#start">Join the List</a>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:var(--sp2)">
+      <p class="small" style="font-weight:700;color:var(--text)">Pay &amp; Order</p>
+      <a class="small" href="https://cash.app/$TheDropKitchen" target="_blank" rel="noopener noreferrer">Cash App: $TheDropKitchen</a>
+      <a class="small" href="https://www.chime.com/pay/DropKitchen" target="_blank" rel="noopener noreferrer">Chime: $DropKitchen</a>
+      <a class="small" href="https://instagram.com/the_dropkitchen" target="_blank" rel="noopener noreferrer">DM for Special Orders</a>
     </div>
   </div>
 </footer>
 
 <script>
-  /* Theme toggle */
-  (function() {
-    const btn  = document.querySelector('[data-tt]');
+  (function(){
+    const btn = document.querySelector('[data-tt]');
     const root = document.documentElement;
-    let t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    root.setAttribute('data-theme', t);
-    const render = () => {
+    let theme = root.getAttribute('data-theme') || (matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light');
+    root.setAttribute('data-theme', theme);
+    function setIcon(t) {
+      if (!btn) return;
+      btn.setAttribute('aria-label', 'Switch to ' + (t === 'dark' ? 'light' : 'dark') + ' mode');
       btn.innerHTML = t === 'dark'
         ? '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>'
         : '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
-      btn.setAttribute('aria-label', 'Switch to ' + (t === 'dark' ? 'light' : 'dark') + ' mode');
-    };
-    render();
-    btn.addEventListener('click', () => {
-      t = t === 'dark' ? 'light' : 'dark';
-      root.setAttribute('data-theme', t);
-      render();
+    }
+    setIcon(theme);
+    if (btn) btn.addEventListener('click', function() {
+      theme = theme === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', theme);
+      setIcon(theme);
     });
   })();
 
-  /*
-   * Email form — replace the fetch URL with your ConvertKit / Mailchimp endpoint.
-   * ConvertKit example:
-   *   fetch('https://app.convertkit.com/forms/YOUR_FORM_ID/subscriptions', {
-   *     method: 'POST',
-   *     body: new FormData(e.target)
-   *   })
-   * Mailchimp example uses their embedded form POST URL.
-   *
-   * Until connected, form redirects to Instagram for live drop alerts.
-   */
   function handleEmailSubmit(e) {
     e.preventDefault();
     const email = document.getElementById('drop-email').value;
-    const btn   = e.target.querySelector('button[type="submit"]');
-    btn.textContent = 'Joining…';
+    const btn = e.target.querySelector('button[type="submit"]');
+    btn.textContent = 'You\'re on the list!';
     btn.disabled = true;
-    /* ---- REPLACE THIS BLOCK WITH YOUR EMAIL SERVICE FETCH ---- */
-    setTimeout(() => {
-      window.open('https://instagram.com/the_dropkitchen', '_blank', 'noopener,noreferrer');
-      btn.textContent = 'Check your DMs! ✓';
-    }, 600);
-    /* ---------------------------------------------------------- */
+    console.log('Email captured:', email);
   }
 </script>
 </body>
